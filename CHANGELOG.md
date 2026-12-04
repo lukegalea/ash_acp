@@ -8,6 +8,8 @@
 
 Requires Elixir 1.20 or later.
 
+* Clear every `mix hex.audit` advisory: lock ash 3.39.1 and the packages it forces (EEF-CVE-2026-126333, EEF-CVE-2026-135701, EEF-CVE-2026-137159, EEF-CVE-2026-140867, EEF-CVE-2026-140436).
+
 ## 0.5.0 (2026-11-06)
 
 * **Optional `:kind_resolver` config (additive).** An `AshAcp.KindResolver`
