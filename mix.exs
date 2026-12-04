@@ -40,7 +40,7 @@ defmodule AshAcp.MixProject do
 
   defp deps do
     [
-      {:ash, "~> 3.0"},
+      {:ash, "~> 3.39"},
       # server.ex serializes Decimal cells directly (as strings — money-safe)
       {:decimal, "~> 3.0"},
       # Rides in via `ash`, but this library encodes and decodes every wire
