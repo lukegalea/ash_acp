@@ -7,8 +7,30 @@ on:
 permissions:
   contents: read
 jobs:
+  # Push to main only: a push whose git tree a green run of this workflow already
+  # tested (usually the pull request it came from) skips the suites
+  # (lukegalea/ci-kit tree-dedupe). Every other event runs in full, so a pull
+  # request's required checks never skip.
+  route:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      skip: ${{ github.event_name == 'push' && steps.dedupe.outputs.skip || 'false' }}
+      vouching-run: ${{ steps.dedupe.outputs.vouching-run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: dedupe
+        uses: lukegalea/ci-kit/tree-dedupe@v1
+        with:
+          jobs-required: |
+            format, compile, test, audit
+
   test:
     name: format, compile, test, audit
+    needs: route
+    if: ${{ !cancelled() && needs.route.outputs.skip != 'true' }}
     runs-on: ubuntu-latest
     env:
       MIX_ENV: test
