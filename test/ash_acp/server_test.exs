@@ -9,6 +9,8 @@ defmodule AshAcp.ServerTest do
   session/new → session/prompt → session/load → session/cancel, plus the
   JSON-RPC error taxonomy.
   """
+  # async: false: FakeHost keeps its modes and probes in one named ETS table, which every
+  # test here resets and steers.
   use ExUnit.Case, async: false
 
   import ExUnit.CaptureLog

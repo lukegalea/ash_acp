@@ -8,6 +8,7 @@
 
 Requires Elixir 1.20 or later.
 
+* `AshAcp.config/1` reads app env through `ScopedEnv.get_env/3` ([scoped_env](https://github.com/lukegalea/scoped_env)), which is `Application.get_env/3` outside a test build. A host whose test build sets `config :scoped_env, process_overrides?: true` can set an `:ash_acp` key for one test with `ScopedEnv.Test.put_env/3`, so that test can run async.
 * Clear every `mix hex.audit` advisory: lock ash 3.39.1 and the packages it forces (EEF-CVE-2026-126333, EEF-CVE-2026-135701, EEF-CVE-2026-137159, EEF-CVE-2026-140867, EEF-CVE-2026-140436).
 
 ## 0.5.0 (2026-11-06)
