@@ -2,4 +2,5 @@
 #
 # SPDX-License-Identifier: MIT
 
+ScopedEnv.Test.start!()
 ExUnit.start()

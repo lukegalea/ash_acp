@@ -118,6 +118,12 @@ defmodule AshAcp do
   host whose palette is computed at runtime configures every transport,
   `mix ash_acp.stdio` included, from app env alone.
 
+  App env is read through `ScopedEnv.get_env/3`, which is
+  `Application.get_env/3` outside a test build. A host whose test build sets
+  `config :scoped_env, process_overrides?: true` sets a key for one test's
+  process tree with `ScopedEnv.Test.put_env(:ash_acp, key, value)`, and that
+  test can run async.
+
   `:permission_options` names the ACP `PermissionOptionKind`s a
   `session/request_permission` offers, in order (strings or atoms), and
   defaults to `allow_once`, `allow_always`, `reject_once`. A host whose
@@ -144,7 +150,7 @@ defmodule AshAcp do
     overrides = Map.new(overrides)
 
     Enum.reduce(@config_keys, %{}, fn key, acc ->
-      Map.put(acc, key, Map.get(overrides, key) || Application.get_env(:ash_acp, key))
+      Map.put(acc, key, Map.get(overrides, key) || ScopedEnv.get_env(:ash_acp, key))
     end)
     |> Map.update(:agent_info, default_agent_info(), fn
       nil -> default_agent_info()

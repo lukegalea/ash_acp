@@ -9,6 +9,8 @@ defmodule AshAcp.ExtMethodsTest do
   0.2.0 changes (config keys, update builders, session/list without a
   lister, the stderr log handler).
   """
+  # async: false: FakeHost keeps its modes and probes in one named ETS table, which every
+  # test here resets and steers.
   use ExUnit.Case, async: false
 
   import ExUnit.CaptureLog

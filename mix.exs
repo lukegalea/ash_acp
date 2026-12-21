@@ -47,6 +47,10 @@ defmodule AshAcp.MixProject do
       # message with it directly -- a transitive dependency the suite leans on
       # is one `mix deps.update` away from disappearing, so it is declared.
       {:jason, "~> 1.4"},
+      # App env is read through `ScopedEnv.get_env/3`, which is
+      # `Application.get_env/3` unless the host's test build turns on per-test
+      # overrides. Not on Hex, so pinned to a tag.
+      {:scoped_env, github: "lukegalea/scoped_env", tag: "v0.1.0"},
       # Optional deliberately: only `AshAcp.Plug` (the HTTP transport) needs
       # it, and it is guarded with `Code.ensure_compiled?/1` so a consumer on
       # bare stdio does not drag Plug into their tree.
