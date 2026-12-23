@@ -17,10 +17,8 @@ defmodule AshAcp.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       deps: deps(),
       description:
-        "Agent Client Protocol (ACP) server wire adapter for Ash. JSON-RPC 2.0 over ndjson " <>
-          "stdio or HTTP — sessions, streamed updates and permission requests mapped onto " <>
-          "host-declared behaviours. Transport and mapping only: no business logic and no " <>
-          "second authorization model.",
+        "Serve an Ash application to Agent Client Protocol clients over stdio or HTTP. " <>
+          "Your modules hold sessions and approvals, and Ash policies decide every action.",
       package: package(),
       name: "AshAcp",
       source_url: @source_url,
@@ -69,7 +67,7 @@ defmodule AshAcp.MixProject do
     [
       maintainers: ["Luke Galea <luke@ideaforge.org>"],
       licenses: ["MIT"],
-      files: ~w(lib priv .formatter.exs mix.exs README.md CHANGELOG.md LICENSE usage-rules.md),
+      files: ~w(lib priv documentation .formatter.exs mix.exs README.md CHANGELOG.md LICENSE usage-rules.md),
       links: %{
         "GitHub" => @source_url,
         "Changelog" => "#{@source_url}/blob/main/CHANGELOG.md",

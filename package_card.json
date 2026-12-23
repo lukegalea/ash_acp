@@ -1,0 +1,62 @@
+{
+  "status": {
+    "stage": "early",
+    "note": "0.x and git only. The wire output of each flow is fixed by golden fixtures."
+  },
+  "spectrum": {
+    "rung": "substrate",
+    "note": "It carries requests and answers between a client and your actions. It decides nothing."
+  },
+  "links": {
+    "domain_map": "https://github.com/lukegalea/ash_enterprise/blob/main/docs/DOMAIN-MAP.md",
+    "spectrum": "https://github.com/lukegalea/ash_enterprise/blob/main/docs/manifesto/08-models-observe-declarations-decide.md#the-spectrum"
+  },
+  "works_with": [
+    {
+      "package": "ash_a2ui",
+      "enables": "A2UI surface descriptors your host builds travel on session updates, unchanged.",
+      "evidence": "lib/ash_acp/behaviours/surface_provider.ex"
+    },
+    {
+      "package": "ash_agent",
+      "enables": "A host can label tool calls and ask permission from an action's effects declaration, as ash_enterprise does.",
+      "evidence": "lib/ash_acp/behaviours/kind_resolver.ex"
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "`AshAcp.run_stdio/1`",
+      "kind": "stdio transport",
+      "evidence": "lib/ash_acp/endpoint.ex"
+    },
+    {
+      "name": "`mix ash_acp.stdio`",
+      "kind": "Mix task for the stdio transport",
+      "evidence": "lib/mix/tasks/ash_acp.stdio.ex"
+    },
+    {
+      "name": "`AshAcp.Plug`",
+      "kind": "HTTP transport",
+      "evidence": "lib/ash_acp/plug.ex"
+    },
+    {
+      "name": "Host behaviours",
+      "kind": "sessions, prompts, permissions, and optional authentication, surfaces, extension methods and tool kinds",
+      "evidence": "lib/ash_acp/behaviours/session_store.ex"
+    },
+    {
+      "name": "`AshAcp.AvailableActions`",
+      "kind": "the actions the actor may run",
+      "evidence": "lib/ash_acp/available_actions.ex"
+    }
+  ],
+  "example": "test/ash_acp/server_test.exs",
+  "limits": [
+    "It ships no resources. Your application stores sessions and approvals.",
+    "It has no `terminal/*` or filesystem methods.",
+    "A prompt runs a generic or read action. Create, update and destroy are refused.",
+    "It sends no updates while a long action runs; they arrive when the turn ends.",
+    "Over HTTP, prompts run synchronously and a `session/cancel` in the same request does nothing.",
+    "Without an `AshAcp.Authenticator` it authenticates nobody."
+  ]
+}
