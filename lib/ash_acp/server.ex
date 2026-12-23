@@ -710,8 +710,8 @@ defmodule AshAcp.Server do
      clear_in_flight(state, session_id)}
   end
 
-  # An approval request was recorded on the host's approval resource (ADR
-  # 0015). The client is asked through `session/request_permission` and the
+  # An approval request was recorded on the host's approval resource.
+  # The client is asked through `session/request_permission` and the
   # prompt turn STAYS OPEN — `in_flight` keeps the prompt's request id and no
   # prompt response is sent yet. The client's answer completes the turn in
   # `handle_permission_outcome/3`.
