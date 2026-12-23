@@ -4,7 +4,7 @@
 
 defmodule AshAcp.PermissionRequest do
   @moduledoc """
-  Host-implemented seam for approvals (ADR 0015: approvals live in Ash).
+  Host-implemented seam for approvals (approvals live in Ash).
 
   A prompt whose action needs approval — because the host says so — is
   surfaced to the ACP client as a `session/request_permission` request. The

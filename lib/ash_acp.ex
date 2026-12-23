@@ -27,7 +27,7 @@ defmodule AshAcp do
   * `session/list` — lists the host's sessions, when the store exports `list/1`.
   * `session/cancel` — cancels the in-flight prompt (`stopReason: "cancelled"`).
   * `session/request_permission` — outbound request mapped onto the host
-    `AshAcp.PermissionRequest` seam (ADR 0015: approvals live in Ash).
+    `AshAcp.PermissionRequest` seam (approvals live in Ash).
   * `_`-prefixed extension methods — routed to the host's
     `AshAcp.ExtMethods` and advertised under `agentCapabilities._meta.ash`.
 

@@ -13,7 +13,7 @@ taxonomy, method dispatch and wire shapes. It owns nothing else.
 find yourself adding an allowlist, a role check, a permission cache, or an
 option-id sniff that decides an authorization question — stop. The actor
 comes from the session, actions run with `authorize?: true`, surfaces prune
-with `Ash.can?/3`. That is the whole story. ADR 0015 approvals are *workflow*
+with `Ash.can?/3`. That is the whole story. Approvals are *workflow*
 data on the host's approval resource, never an authorization authority.
 
 ## Host integration steps
@@ -32,7 +32,7 @@ data on the host's approval resource, never an authorization authority.
      columns); a create, update or destroy is not a prompt surface and is
      answered with `-32603`.
    * `AshAcp.PermissionRequest` — `request/3` consults your approval
-     resource (ADR 0015): `{:approved, record}`, `{:denied}`, or
+     resource: `{:approved, record}`, `{:denied}`, or
      `{:pending, ref}` + optional `resolve/3` mapping the client's outcome
      back onto that resource. It is only asked about actions `Ash.can/3`
      does not definitely refuse — a policy refusal ends the turn before any
