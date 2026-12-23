@@ -67,7 +67,8 @@ defmodule AshAcp.MixProject do
     [
       maintainers: ["Luke Galea <luke@ideaforge.org>"],
       licenses: ["MIT"],
-      files: ~w(lib priv documentation .formatter.exs mix.exs README.md CHANGELOG.md LICENSE usage-rules.md),
+      files:
+        ~w(lib priv documentation .formatter.exs mix.exs README.md CHANGELOG.md LICENSE usage-rules.md),
       links: %{
         "GitHub" => @source_url,
         "Changelog" => "#{@source_url}/blob/main/CHANGELOG.md",
