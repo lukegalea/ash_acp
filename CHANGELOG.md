@@ -6,6 +6,9 @@
 
 ## Unreleased
 
+* Lock ash 3.43.2 for this repository's own builds, past their published advisories. The requirements in
+  `mix.exs` are unchanged: a host takes the fixes in its own lock.
+
 Requires Elixir 1.20 or later.
 
 * `AshAcp.config/1` reads app env through `ScopedEnv.get_env/3` ([scoped_env](https://github.com/lukegalea/scoped_env)), which is `Application.get_env/3` outside a test build. A host whose test build sets `config :scoped_env, process_overrides?: true` can set an `:ash_acp` key for one test with `ScopedEnv.Test.put_env/3`, so that test can run async.
